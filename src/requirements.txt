@@ -1,0 +1,3 @@
+# Core simulator dependencies. Workflows list any additional requirements separately.
+numpy
+scipy

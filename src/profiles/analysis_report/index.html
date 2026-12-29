@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DNATerra | Noise analysis</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="shell"><h1><span>DNATerra</span> noise analysis</h1></div>
+  </header>
+  <main class="shell">
+    <section aria-labelledby="input-title">
+      <h2 id="input-title">Input</h2>
+      <p class="hint" id="path-hint">Enter absolute paths on the machine running DNATerra. The files are read directly from disk.</p>
+      <form id="analysis-form" aria-describedby="path-hint">
+        <fieldset>
+          <legend>Input type</legend>
+          <div class="modes">
+            <label><input type="radio" name="mode" value="alignment" checked>FASTQ + reference</label>
+            <label><input type="radio" name="mode" value="bam">Aligned BAM</label>
+            <label><input type="radio" name="mode" value="tsv">Simulator TSVs</label>
+          </div>
+        </fieldset>
+        <fieldset data-mode="alignment">
+          <div class="fields">
+            <label class="field-label wide">Reference FASTA
+              <input type="text" name="reference" placeholder="/path/to/reference.fasta" required spellcheck="false">
+            </label>
+            <label class="field-label">Read 1 FASTQ
+              <input type="text" name="read1" placeholder="/path/to/reads_R1.fastq.gz" required spellcheck="false">
+            </label>
+            <label class="field-label">Read 2 FASTQ <span>(paired-end only)</span>
+              <input type="text" name="read2" placeholder="/path/to/reads_R2.fastq.gz" spellcheck="false">
+            </label>
+          </div>
+        </fieldset>
+        <fieldset data-mode="bam" disabled hidden>
+          <label class="field-label">BAM file
+            <input type="text" name="bam" placeholder="/path/to/aligned.bam" required spellcheck="false">
+          </label>
+        </fieldset>
+        <fieldset data-mode="tsv" disabled hidden>
+          <div class="fields">
+            <label class="field-label">Reference count TSV
+              <input type="text" name="ref_count" placeholder="/path/to/ref_count.tsv" required spellcheck="false">
+            </label>
+            <label class="field-label">Read-to-reference ID TSV
+              <input type="text" name="read_ids" placeholder="/path/to/read_ids.tsv" required spellcheck="false">
+            </label>
+            <label class="field-label wide">CIGAR and MD tag TSV
+              <input type="text" name="cigar_md" placeholder="/path/to/cigar_md.tsv" required spellcheck="false">
+            </label>
+          </div>
+        </fieldset>
+        <button type="submit" id="submit">Run analysis</button>
+      </form>
+    </section>
+    <section id="run" aria-labelledby="run-title" hidden>
+      <h2 id="run-title">Analysis</h2>
+      <p id="status" role="status" aria-live="polite"></p>
+      <ul id="notes" hidden></ul>
+    </section>
+    <section id="summary-section" aria-labelledby="summary-title" hidden>
+      <h2 id="summary-title">Summary</h2>
+      <table aria-label="Noise statistics"><tbody id="summary"></tbody></table>
+    </section>
+    <section id="figures-section" aria-label="Noise figures" hidden>
+      <div id="figures"></div>
+    </section>
+    <section id="downloads-section" aria-labelledby="downloads-title" hidden>
+      <h2 id="downloads-title">Downloads</h2>
+      <ul id="downloads"></ul>
+    </section>
+  </main>
+  <script>
+    const form = document.getElementById('analysis-form');
+    const submit = document.getElementById('submit');
+    const runPanel = document.getElementById('run');
+    const status = document.getElementById('status');
+    const captions = new Map([
+      ['queued', 'Queued'],
+      ['running', 'Running'],
+      ['complete', 'Analysis complete'],
+      ['failed', 'Analysis failed'],
+    ]);
+
+    function selectMode() {
+      const mode = form.elements.mode.value;
+      for (const panel of form.querySelectorAll('[data-mode]')) {
+        const active = panel.dataset.mode === mode;
+        panel.hidden = !active;
+        panel.disabled = !active;
+      }
+    }
+
+    function setStatus(text, error = false) {
+      runPanel.hidden = false;
+      if (status.textContent !== text) status.textContent = text;
+      status.dataset.error = String(error);
+    }
+
+    function renderSection(id, items, build) {
+      const container = document.getElementById(id);
+      container.replaceChildren(...items.map(build));
+      document.getElementById(id + '-section').hidden = items.length === 0;
+    }
+
+    function renderNotes(items) {
+      const list = document.getElementById('notes');
+      list.replaceChildren(...items.map((note) => {
+        const item = document.createElement('li');
+        item.textContent = note;
+        return item;
+      }));
+      list.hidden = items.length === 0;
+    }
+
+    function sameOriginUrl(path) {
+      const url = new URL(path, location.origin);
+      if (url.origin !== location.origin || !['https:', 'http:'].includes(url.protocol)) {
+        throw new Error('The report contains an invalid resource URL.');
+      }
+      return url.href;
+    }
+
+    function buildSummary({label, value}) {
+      const row = document.createElement('tr');
+      const heading = document.createElement('th');
+      heading.scope = 'row';
+      heading.textContent = label;
+      const cell = document.createElement('td');
+      cell.textContent = value ?? 'NA';
+      row.append(heading, cell);
+      return row;
+    }
+
+    function buildFigure({label, url}) {
+      const figure = document.createElement('figure');
+      const caption = document.createElement('figcaption');
+      const link = document.createElement('a');
+      link.href = sameOriginUrl(url);
+      link.textContent = label;
+      const image = document.createElement('img');
+      image.src = link.href;
+      image.alt = label;
+      image.loading = 'lazy';
+      caption.append(link);
+      figure.append(caption, image);
+      return figure;
+    }
+
+    function buildDownload({label, url}) {
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.href = sameOriginUrl(url);
+      link.textContent = label;
+      link.download = '';
+      item.append(link);
+      return item;
+    }
+
+    function renderResult(run = {}) {
+      renderNotes(run.notes ?? []);
+      renderSection('summary', run.summary ?? [], buildSummary);
+      renderSection('figures', run.figures ?? [], buildFigure);
+      renderSection('downloads', run.downloads ?? [], buildDownload);
+    }
+
+    async function request(path, options) {
+      const response = await fetch(path, {cache: 'no-store', ...options});
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(payload.error || 'Request failed (HTTP ' + response.status + ').');
+      return payload;
+    }
+
+    async function loadRun(id) {
+      const endpoint = '/api/runs/' + encodeURIComponent(id);
+      while (true) {
+        const run = await request(endpoint);
+        const caption = captions.get(run.status);
+        if (!caption) throw new Error('Unexpected run status.');
+        if (run.status === 'failed') {
+          setStatus(run.error || caption, true);
+          return;
+        }
+        if (run.status === 'complete') {
+          setStatus(caption);
+          renderResult(run);
+          return;
+        }
+        setStatus(run.stage ? caption + ' · ' + run.stage : caption);
+        await new Promise((resolve) => setTimeout(resolve, 1250));
+      }
+    }
+
+    async function trackRun(getId) {
+      submit.disabled = true;
+      renderResult();
+      try {
+        const id = await getId();
+        if (typeof id !== 'string' || !id) throw new Error('The server did not provide a run ID.');
+        await loadRun(id);
+      } catch (error) {
+        setStatus(error.message || 'Could not load the analysis.', true);
+      } finally {
+        submit.disabled = false;
+      }
+    }
+
+    form.addEventListener('change', selectMode);
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const fields = Object.fromEntries(
+        Array.from(new FormData(form))
+          .map(([key, value]) => [key, value.trim()])
+          .filter(([, value]) => value)
+      );
+      setStatus('Submitting analysis…');
+      await trackRun(async () => {
+        const {id} = await request('/api/runs', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(fields),
+        });
+        if (typeof id === 'string' && id) {
+          const url = new URL(location.href);
+          url.searchParams.set('run', id);
+          history.replaceState(null, '', url);
+        }
+        return id;
+      });
+    });
+
+    selectMode();
+    const savedRun = new URLSearchParams(location.search).get('run');
+    if (savedRun) {
+      setStatus('Loading analysis…');
+      trackRun(() => savedRun);
+    }
+  </script>
+</body>
+</html>

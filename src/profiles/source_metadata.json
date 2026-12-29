@@ -1,0 +1,443 @@
+{
+  "studies": {
+    "gimpel2023": {
+      "paper": "A digital twin for DNA data storage based on comprehensive quantification of errors and biases",
+      "paper_url": "https://doi.org/10.1038/s41467-023-41729-1",
+      "dataset_url": "https://doi.org/10.5281/zenodo.8329043"
+    },
+    "goldman2013": {
+      "paper": "Towards practical, high-capacity, low-maintenance information storage in synthesized DNA",
+      "paper_url": "https://doi.org/10.1038/nature11875",
+      "dataset_url": "https://www.ebi.ac.uk/ena/browser/view/ERR207813"
+    },
+    "organick2018": {
+      "paper": "Random access in large-scale DNA data storage",
+      "paper_url": "https://doi.org/10.1038/nbt.4079",
+      "dataset_url": "https://github.com/uwmisl/data-nbt17"
+    },
+    "gao2020": {
+      "paper": "Low-Bias Manipulation of DNA Oligo Pool for Robust Data Storage",
+      "paper_url": "https://doi.org/10.1021/acssynbio.0c00419",
+      "dataset_url": "https://doi.org/10.1021/acssynbio.0c00419"
+    },
+    "antkowiak2020": {
+      "paper": "Low cost DNA data storage using photolithographic synthesis and advanced information reconstruction and error correction",
+      "paper_url": "https://doi.org/10.1038/s41467-020-19148-3",
+      "dataset_url": "https://figshare.com/articles/dataset/File_1_-_I16_-_100KB/12128994"
+    },
+    "song2022": {
+      "paper": "Robust data storage in DNA by de Bruijn graph-based de novo strand assembly",
+      "paper_url": "https://doi.org/10.1038/s41467-022-33046-w",
+      "dataset_url": "https://doi.org/10.6084/m9.figshare.18515078.v1"
+    },
+    "zhang2026": {
+      "paper": "From spacecraft ranging to massive DNA data storage: Composite ranging codes as indices and error correction references",
+      "paper_url": "https://doi.org/10.1126/sciadv.aec1469",
+      "dataset_url": "https://www.ncbi.nlm.nih.gov/sra/SRR36290425"
+    },
+    "chen_ecs": {
+      "registered_title": "Joint index and payload codes enable secure and indel-resilient DNA data storage",
+      "registered_url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1439609",
+      "dataset_url": "https://doi.org/10.5281/zenodo.19203651"
+    }
+  },
+  "profiles": {
+    "Aging_0a_Twist_GCall": {
+      "study": "gimpel2023",
+      "sample": "0a_Twist_GCall (ERR12033805)",
+      "reference_nt": 108,
+      "synthesis": "inkjet (Twist Bioscience)",
+      "sequencing": "Illumina iSeq 100, paired-end 150 nt",
+      "read_counts": [
+        {
+          "count": 1167241,
+          "label": "archived read pairs"
+        },
+        {
+          "count": 1147840,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 1147818,
+      "dataset_url": "https://www.ebi.ac.uk/ena/browser/view/ERR12033805"
+    },
+    "Aging_7d_Twist_GCall": {
+      "study": "gimpel2023",
+      "sample": "7d_Twist_GCall (ERR12033821)",
+      "reference_nt": 108,
+      "synthesis": "inkjet (Twist Bioscience)",
+      "sequencing": "Illumina iSeq 100, paired-end 150 nt",
+      "read_counts": [
+        {
+          "count": 1187168,
+          "label": "archived read pairs"
+        },
+        {
+          "count": 1164373,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 1164340,
+      "dataset_url": "https://www.ebi.ac.uk/ena/browser/view/ERR12033821"
+    },
+    "ECS-Pool2_Nanopore": {
+      "study": "chen_ecs",
+      "sample": "ECS-Pool2_Nanopore (SRR37687825) https://www.ncbi.nlm.nih.gov/sra/SRR37687825",
+      "reference_nt": 170,
+      "synthesis": "electrochemical",
+      "sequencing": "Oxford Nanopore PromethION, HAC basecalling",
+      "read_counts": [
+        {
+          "count": 6100000,
+          "label": "archived single reads entering alignment"
+        }
+      ],
+      "depth_reads": 6081144
+    },
+    "HFS-Pool-11.7K": {
+      "study": "zhang2026",
+      "sample": "HFS-Pool-11.7K (SRR36290425)",
+      "reference_nt": 200,
+      "synthesis": "inkjet (Twist Bioscience)",
+      "sequencing": "Oxford Nanopore MinION, R10.4.1 flow cell, FAST basecalling",
+      "read_counts": [
+        {
+          "count": 68300,
+          "label": "archived single reads entering alignment"
+        }
+      ],
+      "depth_reads": 68210
+    },
+    "I16-S2-R1-001": {
+      "study": "antkowiak2020",
+      "sample": "I16-S2-R1-001 (File 1)",
+      "reference_nt": 60,
+      "synthesis": "photolithographic",
+      "sequencing": "Illumina NextSeq (R1 archive)",
+      "read_counts": [
+        {
+          "count": 29303855,
+          "label": "archived R1 reads entering alignment"
+        }
+      ],
+      "depth_reads": 4222751
+    },
+    "P30": {
+      "study": "gao2020",
+      "sample": "1-P30",
+      "reference_nt": 180,
+      "synthesis": "inkjet",
+      "sequencing": "Illumina, paired-end (merged analysis input)",
+      "read_counts": [
+        {
+          "count": 11001029,
+          "label": "archived cleaned read pairs"
+        },
+        {
+          "count": 10804080,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 10802048
+    },
+    "PCR_15c_Genscript_GCall": {
+      "study": "gimpel2023",
+      "sample": "15c_Genscript_GCall (ERR12033824)",
+      "reference_nt": 102,
+      "synthesis": "electrochemical (CustomArray (GenScript))",
+      "sequencing": "Illumina iSeq 100, paired-end 150 nt",
+      "read_counts": [
+        {
+          "count": 1715909,
+          "label": "archived read pairs"
+        },
+        {
+          "count": 1683643,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 1663275,
+      "dataset_url": "https://www.ebi.ac.uk/ena/browser/view/ERR12033824"
+    },
+    "PCR_15c_Twist_GCall": {
+      "study": "gimpel2023",
+      "sample": "15c_Twist_GCall (ERR12033826)",
+      "reference_nt": 108,
+      "synthesis": "inkjet (Twist Bioscience)",
+      "sequencing": "Illumina iSeq 100, paired-end 150 nt",
+      "read_counts": [
+        {
+          "count": 986850,
+          "label": "archived read pairs"
+        },
+        {
+          "count": 972687,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 972668,
+      "dataset_url": "https://www.ebi.ac.uk/ena/browser/view/ERR12033826"
+    },
+    "PCR_30c_Genscript_GCall": {
+      "study": "gimpel2023",
+      "sample": "30c_Genscript_GCall (ERR12033832)",
+      "reference_nt": 102,
+      "synthesis": "electrochemical (CustomArray (GenScript))",
+      "sequencing": "Illumina iSeq 100, paired-end 150 nt",
+      "read_counts": [
+        {
+          "count": 1295418,
+          "label": "archived read pairs"
+        },
+        {
+          "count": 1268308,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 1249486,
+      "dataset_url": "https://www.ebi.ac.uk/ena/browser/view/ERR12033832"
+    },
+    "PCR_30c_Twist_GCall": {
+      "study": "gimpel2023",
+      "sample": "30c_Twist_GCall (ERR12033833)",
+      "reference_nt": 108,
+      "synthesis": "inkjet (Twist Bioscience)",
+      "sequencing": "Illumina iSeq 100, paired-end 150 nt",
+      "read_counts": [
+        {
+          "count": 746150,
+          "label": "archived read pairs"
+        },
+        {
+          "count": 733937,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 733874,
+      "dataset_url": "https://www.ebi.ac.uk/ena/browser/view/ERR12033833"
+    },
+    "PCR_30c_Twist_GCfix": {
+      "study": "gimpel2023",
+      "sample": "30c_Twist_GCfix (ERR12033834)",
+      "reference_nt": 108,
+      "synthesis": "inkjet (Twist Bioscience)",
+      "sequencing": "Illumina iSeq 100, paired-end 150 nt",
+      "read_counts": [
+        {
+          "count": 750569,
+          "label": "archived read pairs"
+        },
+        {
+          "count": 739298,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 739244,
+      "dataset_url": "https://www.ebi.ac.uk/ena/browser/view/ERR12033834"
+    },
+    "PCR_45c_Twist_GCall": {
+      "study": "gimpel2023",
+      "sample": "45c_Twist_GCall (ERR12033835)",
+      "reference_nt": 108,
+      "synthesis": "inkjet (Twist Bioscience)",
+      "sequencing": "Illumina iSeq 100, paired-end 150 nt",
+      "read_counts": [
+        {
+          "count": 689783,
+          "label": "archived read pairs"
+        },
+        {
+          "count": 680141,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 680084,
+      "dataset_url": "https://www.ebi.ac.uk/ena/browser/view/ERR12033835"
+    },
+    "PCR_60c_Twist_GCall": {
+      "study": "gimpel2023",
+      "sample": "60c_Twist_GCall (ERR12033837)",
+      "reference_nt": 108,
+      "synthesis": "inkjet (Twist Bioscience)",
+      "sequencing": "Illumina iSeq 100, paired-end 150 nt",
+      "read_counts": [
+        {
+          "count": 1132959,
+          "label": "archived read pairs"
+        },
+        {
+          "count": 1114921,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 1114725,
+      "dataset_url": "https://www.ebi.ac.uk/ena/browser/view/ERR12033837"
+    },
+    "PCR_75c_Twist_GCall": {
+      "study": "gimpel2023",
+      "sample": "75c_Twist_GCall (ERR12033839)",
+      "reference_nt": 108,
+      "synthesis": "inkjet (Twist Bioscience)",
+      "sequencing": "Illumina iSeq 100, paired-end 150 nt",
+      "read_counts": [
+        {
+          "count": 857304,
+          "label": "archived read pairs"
+        },
+        {
+          "count": 842737,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 842597,
+      "dataset_url": "https://www.ebi.ac.uk/ena/browser/view/ERR12033839"
+    },
+    "PCR_90c_Twist_GCall": {
+      "study": "gimpel2023",
+      "sample": "90c_Twist_GCall (ERR12033841)",
+      "reference_nt": 108,
+      "synthesis": "inkjet (Twist Bioscience)",
+      "sequencing": "Illumina iSeq 100, paired-end 150 nt",
+      "read_counts": [
+        {
+          "count": 743647,
+          "label": "archived read pairs"
+        },
+        {
+          "count": 733271,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 733187,
+      "dataset_url": "https://www.ebi.ac.uk/ena/browser/view/ERR12033841"
+    },
+    "PE-YAB": {
+      "study": "goldman2013",
+      "sample": "DNA-storage1 (ERR207813)",
+      "reference_nt": 183,
+      "synthesis": "inkjet",
+      "sequencing": "Illumina HiSeq 2000, paired-end",
+      "read_counts": [
+        {
+          "count": 65864724,
+          "label": "archived read pairs"
+        },
+        {
+          "count": 64827132,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 64320231,
+      "dataset_url": "https://www.ebi.ac.uk/ena/browser/view/ERR207813"
+    },
+    "id20": {
+      "study": "organick2018",
+      "sample": "id20 (File 16, Pool 3)",
+      "reference_nt": 150,
+      "synthesis": "inkjet",
+      "sequencing": "Illumina, single-end archive",
+      "read_counts": [
+        {
+          "count": 15719903,
+          "label": "archived single-end reads entering alignment"
+        }
+      ],
+      "depth_reads": 15700269
+    },
+    "independent_retrieval_A": {
+      "study": "song2022",
+      "sample": "independent_retrieval_A (deposited as sample A)",
+      "reference_nt": 164,
+      "synthesis": "inkjet (Twist Bioscience)",
+      "sequencing": "Illumina, paired-end 150 nt",
+      "read_counts": [
+        {
+          "count": 52145476,
+          "label": "archived read pairs before primer trimming"
+        },
+        {
+          "count": 17808130,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 16806866,
+      "design_nt": 200
+    },
+    "independent_retrieval_B": {
+      "study": "song2022",
+      "sample": "independent_retrieval_B (deposited as sample B)",
+      "reference_nt": 164,
+      "synthesis": "inkjet (Twist Bioscience)",
+      "sequencing": "Illumina, paired-end 150 nt",
+      "read_counts": [
+        {
+          "count": 40841733,
+          "label": "archived read pairs before primer trimming"
+        },
+        {
+          "count": 15766428,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 14697225,
+      "design_nt": 200
+    },
+    "independent_retrieval_C": {
+      "study": "song2022",
+      "sample": "independent_retrieval_C (deposited as sample C)",
+      "reference_nt": 164,
+      "synthesis": "inkjet (Twist Bioscience)",
+      "sequencing": "Illumina, paired-end 150 nt",
+      "read_counts": [
+        {
+          "count": 42778136,
+          "label": "archived read pairs before primer trimming"
+        },
+        {
+          "count": 16193314,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 15105824,
+      "design_nt": 200
+    },
+    "phix_Twist_GCall_PCR": {
+      "study": "gimpel2023",
+      "sample": "Twist_GCall_PCR (ERR12033847)",
+      "reference_nt": 108,
+      "synthesis": "inkjet (Twist Bioscience)",
+      "sequencing": "Illumina iSeq 100, paired-end 150 nt",
+      "read_counts": [
+        {
+          "count": 465666,
+          "label": "archived read pairs"
+        },
+        {
+          "count": 261923,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 254610,
+      "dataset_url": "https://www.ebi.ac.uk/ena/browser/view/ERR12033847"
+    },
+    "phix_Twist_GCall_aging": {
+      "study": "gimpel2023",
+      "sample": "Twist_GCall_aging (ERR12033848)",
+      "reference_nt": 108,
+      "synthesis": "inkjet (Twist Bioscience)",
+      "sequencing": "Illumina iSeq 100, paired-end 150 nt",
+      "read_counts": [
+        {
+          "count": 269930,
+          "label": "archived read pairs"
+        },
+        {
+          "count": 137984,
+          "label": "merged reads entering alignment"
+        }
+      ],
+      "depth_reads": 134442,
+      "dataset_url": "https://www.ebi.ac.uk/ena/browser/view/ERR12033848"
+    }
+  }
+}
